@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CF Agenda — Eventos para Atletas Amadores</title>
+    <meta
+      name="description"
+      content="Agenda minimalista de eventos de CrossFit, corrida, aulões e outros eventos esportivos para atletas amadores."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark">CF</span>
+          <div class="brand-text">
+            <h1>CF Agenda</h1>
+            <p>Eventos para atletas amadores</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="themeToggle" class="icon-button" aria-label="Alternar tema">
+            <span class="icon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="filters" aria-label="Filtros de eventos">
+          <div class="filters-row">
+            <div class="field">
+              <label for="search">Buscar</label>
+              <input
+                type="search"
+                id="search"
+                placeholder="Nome do evento, cidade, box..."
+              />
+            </div>
+
+            <div class="field">
+              <label for="category">Modalidade</label>
+              <select id="category">
+                <option value="all">Todas</option>
+                <option value="crossfit">CrossFit</option>
+                <option value="corrida">Corrida</option>
+                <option value="aulão">Aulão</option>
+                <option value="funcional">Funcional</option>
+                <option value="outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="city">Cidade</label>
+              <input type="text" id="city" placeholder="Ex: São Paulo" />
+            </div>
+          </div>
+
+          <div class="filters-row filters-row--secondary">
+            <label class="checkbox">
+              <input type="checkbox" id="futureOnly" checked />
+              <span>Somente próximos eventos</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="events-section">
+          <header class="events-header">
+            <h2>Próximos eventos</h2>
+            <p id="eventsSummary" class="events-summary"></p>
+          </header>
+
+          <div id="eventsGrid" class="events-grid" aria-live="polite"></div>
+
+          <p id="emptyState" class="empty-state" hidden>
+            Nenhum evento encontrado com os filtros atuais.
+            <span>Experimente limpar os filtros ou buscar por outro termo.</span>
+          </p>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>
+          CF Agenda — feito para atletas amadores organizarem sua próxima prova,
+          competição ou aulão.
+        </p>
+      </footer>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
+
